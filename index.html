@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EWU UniGuide - Your Campus Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-circle">
+                        <img src="logo.jpg" alt="EWU UniGuide Logo"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                    </div>
+                    <div class="title-section">
+                        <h1>EWU UniGuide</h1>
+                        <p class="subtitle">CSE Department Assistant</p>
+                    </div>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="statusText">Online</span>
+                </div>
+                <button class="language-toggle" id="languageToggle" onclick="toggleLanguage()">
+                    <span id="currentLang">EN</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be appended here -->
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <input type="text" id="userInput" class="chat-input" placeholder="Ask me anything about EWU CSE..."
+                    autocomplete="off" />
+                <button class="send-button" id="sendButton">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="suggestions-container" id="suggestionsContainer">
+                <!-- Quick suggestions will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="knowledge.js"></script>
+    <script src="knowledge_bn.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+EWU UniGuide Description 
+The EWU UniGuide Chatbot is a rule-based, client-side JavaScript chatbot.
+It does not use AI or any backend server. Everything runs inside the user's browser.
+
+1. Project Structure
+The chatbot has three main files:
+•	index.html – The chat interface (messages, input box).
+•	knowledge.js – The “knowledge base” containing:
+o		Fixed Q&A entries
+o		Auto-generated entries (e.g., all faculty, all courses)
+o		Combined into one large list called EXTENDED_KNOWLEDGE_BASE
+•	script.js – The logic that reads user input, searches the knowledge base, and shows the answer.
+
+2. How the Algorithm Works
+When the user types something:
+
+Step 1: Process Input
+•	Convert text to lowercase
+•	Check for forbidden topics (e.g., weather, movies). If found → reject.
+
+Step 2: Keyword Scoring
+The bot does not understand meaning—it only matches keywords.
+For each entry in the knowledge base, it gives a score:
+•	Longer keyword match → more points
+•	Exact word match → +5
+•	Matching all keywords → +10
+
+Step 3: Choose Best Match
+•	Highest score wins
+•	If the best score < 3 → show fallback (“I can’t help with that.”)
+
+3. How It Responds
+After finding the best match:
+•	Shows the pre-written answer from knowledge.js
+•	Shows related suggestion buttons (e.g., after a tuition question, suggest scholarships)
+•	If no related options exist, show general category suggestions (e.g., faculty list)
+
